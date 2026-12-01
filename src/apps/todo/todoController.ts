@@ -15,7 +15,7 @@ export class ApiError extends Error {
 const TITLE_MAX = 100;
 
 // IDは1以上の整数のみ許可（"1.5" "abc" "0" "-1" は400）
-function parseId(raw: string): number {
+export function parseId(raw: string): number {
   if (!/^[1-9][0-9]*$/.test(raw) || !Number.isSafeInteger(Number(raw)) || Number(raw) > 2147483647) {
     throw new ApiError(400, 'INVALID_ID', 'IDは1以上の整数で指定してください');
   }
@@ -23,7 +23,7 @@ function parseId(raw: string): number {
 }
 
 // 本文がJSONオブジェクトでなければ400
-function requireJsonObject(body: unknown): Record<string, unknown> {
+export function requireJsonObject(body: unknown): Record<string, unknown> {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     throw new ApiError(400, 'INVALID_BODY', 'リクエスト本文はJSONオブジェクトで送信してください');
   }
