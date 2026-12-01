@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODOアプリ V1</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; background: #f9fafb; color: #111827; }
+    h1 { font-size: 1.5rem; }
+    form { display: flex; gap: 8px; margin-bottom: 8px; }
+    input[type="text"] { flex: 1; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.delete { background: #ef4444; }
+    #message { min-height: 1.5em; margin: 0 0 12px; font-size: .9rem; }
+    #message.error { color: #b91c1c; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; padding: 12px; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 8px; }
+    .left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .title { overflow-wrap: anywhere; }
+    .done .title { text-decoration: line-through; color: #9ca3af; }
+    #empty { color: #6b7280; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>TODOリスト V1</h1>
+  <p><a href="/">トップへ戻る</a></p>
+
+  <form id="todo-form">
+    <input type="text" id="todo-input" maxlength="100" placeholder="新しいTODOを入力（1〜100文字）" aria-label="TODOのタイトル" />
+    <button type="submit" id="add-button">追加</button>
+  </form>
+  <p id="message" role="status"></p>
+
+  <ul id="todo-list"></ul>
+  <p id="empty" hidden>TODOがありません</p>
+
+  <script src="/todo/todo.js"></script>
+</body>
+</html>
