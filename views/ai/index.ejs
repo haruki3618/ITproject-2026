@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIに質問する</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #f9fafb; color: #111827; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+    a { color: #2563eb; }
+    input[type="text"], textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .row { display: flex; gap: 8px; } .row input { flex: 1; min-width: 0; }
+    .sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+    .count { color: #6b7280; font-size: .85rem; }
+    .message { min-height: 1.5em; font-size: .9rem; } .message.error { color: #b91c1c; }
+    .turn { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; margin-bottom: 8px; }
+    .turn p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 10px; }
+    #conversations { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+    #conversations button { background: #fff; color: #111827; border: 1px solid #d1d5db; overflow-wrap: anywhere; text-align: left; }
+    #conversations button[aria-current="true"] { background: #2563eb; color: #fff; border-color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>AIに質問する</h1>
+  <p><a href="/">トップへ戻る</a> ｜ <a href="/ai/v2/">V2（会話）へ</a></p>
+  <p class="count">質問と回答は保存されます。個人情報や機密情報は入力しないでください。</p>
+  <h2>履歴（最新20件）</h2>
+  <div id="turns"></div>
+  <p id="empty" hidden>まだ質問はありません</p>
+  <form id="ask-form">
+    <textarea id="prompt" rows="4" placeholder="質問を入力（1〜2000文字）" aria-label="質問"></textarea>
+    <div class="sub"><span id="count" class="count">0 / 2000</span><button type="submit" id="send">送信</button></div>
+  </form>
+  <p id="message" class="message" role="status"></p>
+  <script src="/ai/common.js"></script>
+  <script src="/ai/ai.js"></script>
+</body>
+</html>
